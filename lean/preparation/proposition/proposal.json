@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each density matrix $\\rho_i$ is positive semidefinite with trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "def brietHarremoesIsDensity {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)",
+      "id": "trace-exponential-midpoint",
+      "lean_fragment": "brietHarremoesTraceExp ((1 / 2 : ℂ) • (ρ i + ρ j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the trace exponential $A\\mapsto\\operatorname{Tr}(\\exp A)$ exponentially convex on density matrices in every finite dimension? Equivalently, for every finite family $\\rho_1,\\ldots,\\rho_N$ of density matrices on the same finite-dimensional complex Hilbert space and all real coefficients $c_1,\\ldots,c_N$, does the following inequality hold?\n\n$$\\sum_{i,j=1}^{N}c_i c_j\\,\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)\\ge 0.$$",
+      "id": "kernel-positive-definiteness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n N : ℕ) (ρ : Fin N → Matrix (Fin n) (Fin n) ℂ) (c : Fin N → ℝ),\n    (∀ i, brietHarremoesIsDensity (ρ i)) →\n    0 ≤ (∑ i, ∑ j, ((c i * c j : ℝ) : ℂ) *\n      brietHarremoesTraceExp ((1 / 2 : ℂ) • (ρ i + ρ j))).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-601d49b4b0b966f60e0a3f577e76f6da7631b233",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full trace-exponential conjecture as nonnegativity of a finite real quadratic form on complex density matrices, with both the dimension and the family size universally quantified.",
+      "credit": "Jop Briët and Peter Harremoës posed the conjecture in §VI of arXiv:0806.4472v4. The TrureTuring team later formalized its refutation in TraceExpExponentialConvexityRefutation.result.",
+      "motivation": "Briët and Harremoës proposed midpoint-kernel positivity as a route to negative type for quantum Jensen divergences of order 0 < α ≤ 2 and hence to isometric Hilbert-space embeddings.",
+      "statement": "Is the trace exponential $A\\mapsto\\operatorname{Tr}(\\exp A)$ exponentially convex on density matrices in every finite dimension? Equivalently, for every finite family $\\rho_1,\\ldots,\\rho_N$ of density matrices on the same finite-dimensional complex Hilbert space and all real coefficients $c_1,\\ldots,c_N$, does the following inequality hold?\n\n$$\\sum_{i,j=1}^{N}c_i c_j\\,\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)\\ge 0.$$",
+      "title": "Briët–Harremoës conjecture on exponential convexity of the trace exponential"
+    },
+    "zh": {
+      "contribution": "Lean 将完整猜想表述为任意有限维数、任意有限族复密度矩阵和任意实系数所给出的中点核二次型非负。",
+      "credit": "猜想由 Jop Briët 与 Peter Harremoës 在 arXiv:0806.4472v4 第 VI 节提出。TrureTuring 团队随后在 TraceExpExponentialConvexityRefutation.result 中形式化了否证。",
+      "motivation": "Briët 与 Harremoës 希望用迹指数中点核的正定性，推出阶数 0 < α ≤ 2 的量子 Jensen 散度具有负型，进而获得平方根散度到实 Hilbert 空间的等距嵌入。",
+      "statement": "在每个有限维复 Hilbert 空间的密度矩阵上，迹指数函数 $A\\mapsto\\operatorname{Tr}(\\exp A)$ 是否指数凸？等价地，对同一有限维复 Hilbert 空间上的任意有限族密度矩阵 $\\rho_1,\\ldots,\\rho_N$ 以及任意实系数 $c_1,\\ldots,c_N$，下列不等式是否成立？\n\n$$\\sum_{i,j=1}^{N}c_i c_j\\,\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)\\ge 0.$$",
+      "title": "Briët–Harremoës 关于迹指数函数指数凸性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152354-6F82-BrietHarremoesTraceExpExponentialConvexity",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient states satisfy the same density predicate. At N = 0 the quadratic form is zero. When n = 0 and N > 0, the zero trace of the only empty matrix makes the density premise impossible.",
+    "correspondence": {
+      "conclusion": "The double sum of cᵢcⱼ times the trace of the exponential at the midpoint of ρᵢ and ρⱼ is at least zero for every family and coefficient vector.",
+      "correspondence": "An orthonormal basis identifies Hₙ with ℂⁿ and preserves positivity, trace and the matrix exponential. Midpoints are Hermitian, so each exponential is Hermitian, each trace is real and Lean can compare the real part of the sum.",
+      "definitions": "Section II.B.1 gives the trace-one positive semidefinite complex matrices. Definition 4 uses the midpoint kernel, and Definition 3 and equation (15) specify its positivity by a finite quadratic form.",
+      "hypotheses": "All matrices in the family share the same finite dimension and each satisfies positive semidefiniteness and trace one. The family has arbitrary finite size and its coefficients range over all real numbers.",
+      "reviewer": "site-review-M1FFn9MQHZgeGpgNY7uNC2Vq5uEq9GV-35Jk2UmOC-I",
+      "scope": "The registered proposition is the all-dimensions assertion from §VI. That paragraph also asks about a metric and proposes a consequence about negative type. The TrureTuring theorem gives a refutation of the registered proposition.",
+      "source_statement": "In arXiv:0806.4472v4, §VI, p. 12, right column, second paragraph, Briët and Harremoës conjecture that A ↦ Tr(eᴬ) is exponentially convex for density matrices A."
+    },
+    "dependencies": "The target uses Mathlib matrix exponential, trace and positive semidefiniteness. The disproof wrapper relies on the separate pinned TrureTuring declaration.",
+    "domains": "The common state space is the convex trace-one positive semidefinite subset of complex square matrices. Fin n fixes that dimension, Fin N enumerates the family and c is real-valued.",
+    "nonvacuity": "For each n ≥ 1 the normalized identity is a density matrix. Rank-one projections supply additional states in dimensions n ≥ 2, and the finite family can use positive, negative and zero coefficients.",
+    "preparer": "site-publication-601d49b4b0b966f60e0a3f577e76f6da7631b233",
+    "reviewer": "site-review-M1FFn9MQHZgeGpgNY7uNC2Vq5uEq9GV-35Jk2UmOC-I",
+    "source_sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6",
+    "target_digest": "8f6a9b516f8e62dfd1eba51558d5ca8db83526f56da4dec6ce269b653c64184e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jop Briët",
+      "Peter Harremoës"
+    ],
+    "locator": "§VI, “Conclusions and Open Problems,” p. 12, second paragraph, the conjecture beginning “we conjecture the function”.",
+    "path": "README.md",
+    "prior_credit": "Jop Briët and Peter Harremoës state the conjecture in §VI. The TrureTuring team formalized a counterexample using four qubit density matrices, yielding a strictly negative quadratic form for the midpoint kernel.",
+    "revision": "601d49b4b0b966f60e0a3f577e76f6da7631b233",
+    "sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6"
+  },
+  "source_digest": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6",
+  "sources": {
+    "README.md": {
+      "sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\nimport Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\n/-- The trace of the matrix exponential. -/\nnoncomputable def brietHarremoesTraceExp {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : ℂ :=\n  Matrix.trace (NormedSpace.exp A)\n\n/-- A density matrix is positive semidefinite with trace one. -/\ndef brietHarremoesIsDensity {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Briët and Harremoës, §VI, with exponential convexity as in Definition 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n N : ℕ) (ρ : Fin N → Matrix (Fin n) (Fin n) ℂ) (c : Fin N → ℝ),\n    (∀ i, brietHarremoesIsDensity (ρ i)) →\n    0 ≤ (∑ i, ∑ j, ((c i * c j : ℝ) : ℂ) *\n      brietHarremoesTraceExp ((1 / 2 : ℂ) • (ρ i + ρ j))).re\n",
+    "state": "preparing",
+    "target_digest": "8f6a9b516f8e62dfd1eba51558d5ca8db83526f56da4dec6ce269b653c64184e"
+  },
+  "target_id": "proposition"
+}
