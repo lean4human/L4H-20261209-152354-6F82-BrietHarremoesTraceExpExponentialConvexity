@@ -24,6 +24,30 @@
           "value": "该猜想考察一个中点核的正定性。作者希望由此推出阶数 $0<\\alpha\\le 2$ 的量子 Jensen 散度的负定性，进而得到 Hilbert 空间等距嵌入。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient states satisfy the same density predicate. At N = 0 the quadratic form is zero. When n = 0 and N > 0, the zero trace of the only empty matrix makes the density premise impossible.",
+        "correspondence": {
+          "conclusion": "The double sum of cᵢcⱼ times the trace of the exponential at the midpoint of ρᵢ and ρⱼ is at least zero for every family and coefficient vector.",
+          "correspondence": "An orthonormal basis identifies Hₙ with ℂⁿ and preserves positivity, trace and the matrix exponential. Midpoints are Hermitian, so each exponential is Hermitian, each trace is real and Lean can compare the real part of the sum.",
+          "definitions": "Section II.B.1 gives the trace-one positive semidefinite complex matrices. Definition 4 uses the midpoint kernel, and Definition 3 and equation (15) specify its positivity by a finite quadratic form.",
+          "hypotheses": "All matrices in the family share the same finite dimension and each satisfies positive semidefiniteness and trace one. The family has arbitrary finite size and its coefficients range over all real numbers.",
+          "reviewer": "site-review-M1FFn9MQHZgeGpgNY7uNC2Vq5uEq9GV-35Jk2UmOC-I",
+          "scope": "The registered proposition is the all-dimensions assertion from §VI. That paragraph also asks about a metric and proposes a consequence about negative type. The TrureTuring theorem gives a refutation of the registered proposition.",
+          "source_statement": "In arXiv:0806.4472v4, §VI, p. 12, right column, second paragraph, Briët and Harremoës conjecture that A ↦ Tr(eᴬ) is exponentially convex for density matrices A."
+        },
+        "dependencies": "The target uses Mathlib matrix exponential, trace and positive semidefiniteness. The disproof wrapper relies on the separate pinned TrureTuring declaration.",
+        "domains": "The common state space is the convex trace-one positive semidefinite subset of complex square matrices. Fin n fixes that dimension, Fin N enumerates the family and c is real-valued.",
+        "evidence": {
+          "audit_sha256": "a787c731ae255891eb4431fbfc16384363e45f4b9e14eae52d1d8ef46e243fdb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7377d2efc37a8dda8d9d14b9a4c6322d34d97cf2a2ddbd0426584a55809bcc04"
+        },
+        "nonvacuity": "For each n ≥ 1 the normalized identity is a density matrix. Rank-one projections supply additional states in dimensions n ≥ 2, and the finite family can use positive, negative and zero coefficients.",
+        "preparer": "site-publication-601d49b4b0b966f60e0a3f577e76f6da7631b233",
+        "reviewer": "site-review-M1FFn9MQHZgeGpgNY7uNC2Vq5uEq9GV-35Jk2UmOC-I",
+        "source_sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6",
+        "target_digest": "8f6a9b516f8e62dfd1eba51558d5ca8db83526f56da4dec6ce269b653c64184e"
+      },
       "source": {
         "authors": [
           "Jop Briët",
@@ -35,7 +59,7 @@
         "revision": "601d49b4b0b966f60e0a3f577e76f6da7631b233",
         "sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f6a9b516f8e62dfd1eba51558d5ca8db83526f56da4dec6ce269b653c64184e"
     }
   }

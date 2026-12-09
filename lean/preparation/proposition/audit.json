@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one admits the scalar state 1. The empty matrix has trace zero, so no state satisfies the predicate at n = 0, and the empty family still has sum zero.",
+      "clause": "density-matrices",
+      "conclusion": "This predicate selects the states to which the kernel inequality applies. The target places each of the two inputs to a midpoint in the same state space.",
+      "definitions": "The conjunction ρ.PosSemidef ∧ ρ.trace = 1 is the trace-one positive matrix of §II.B.1 acting on a finite-dimensional complex Hilbert space.",
+      "dependencies": "The definition uses Mathlib Matrix.PosSemidef on complex matrices and Matrix.trace, with the trace compared to the complex scalar one.",
+      "hypotheses": "The positive semidefinite condition is satisfied by singular states as well as invertible states. Positivity and trace one are the two state hypotheses used by the target.",
+      "nonvacuity": "The normalized identity gives a state in each positive dimension, and the inclusion of rank-one projections reflects the paper’s pure-state examples.",
+      "quantifiers": "The target chooses one natural dimension n for the whole family and requires the density predicate for every index i in Fin N.",
+      "scope_and_credit": "The domain comes from Briët and Harremoës, §II.B.1, p. 4. Their §VI conjecture applies to all these density matrices in any common finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the paired states coincide their midpoint is that state. The matrix exponential is defined at singular midpoints because the power series is defined on all square matrices.",
+      "clause": "trace-exponential-midpoint",
+      "conclusion": "The matrix exponential of the Hermitian midpoint is Hermitian, so its trace is real. Taking the real part after multiplication by the real coefficients and summing preserves the real quadratic form.",
+      "definitions": "Definition 4 uses φ((x+y)/2). The scalar multiplication by 1/2 forms the midpoint, and brietHarremoesTraceExp is Matrix.trace applied to the matrix exponential NormedSpace.exp.",
+      "dependencies": "The kernel uses the matrix algebra exponential and ordinary matrix trace. Its real interpretation comes from Hermitian symmetry and the real coefficient products.",
+      "hypotheses": "Each density matrix is Hermitian and the convex combination of two density matrices with equal weights is again a density matrix, so the kernel is defined on the required pairs.",
+      "nonvacuity": "Both identical pairs and distinct states such as rank-one projections onto different coordinate vectors in dimension two provide admissible midpoint evaluations.",
+      "quantifiers": "For an arbitrary indexed state family, the kernel evaluates the trace exponential at the midpoint of each ordered pair of indices, including each diagonal pair.",
+      "scope_and_credit": "Definition 4, p. 6, supplies the midpoint. Section VI, p. 12, chooses the function A ↦ Tr(eᴬ) for that definition, with the exponential applied to the unscaled state A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family and the zero vector give equality. Repeated entries can be grouped by summing their coefficients, so allowing lists also implements the finite-set formulation.",
+      "clause": "kernel-positive-definiteness",
+      "conclusion": "The Lean comparison 0 ≤ the real part of the sum is equation (15) with its original nonnegative sign. This proposition asserts the conjecture in the direction stated by the authors.",
+      "definitions": "Equation (15) sums cᵢcⱼ times the kernel over both indices. Lean coerces the real product to ℂ, multiplies by the trace exponential and takes the real part of the finite double sum.",
+      "dependencies": "The proposition depends on finite sums, real-to-complex coercion and the two local matrix definitions. Equation (15) gives the test directly, independently of the embedding theorem.",
+      "hypotheses": "All family members have the density predicate in their shared dimension. Every real vector c is admissible, including vectors with nonzero coefficient sum.",
+      "nonvacuity": "A singleton state with coefficient one gives a positive trace exponential, while families of distinct states with coefficients of mixed sign test the actual positivity condition.",
+      "quantifiers": "Definition 3 ranges over arbitrary finite families and all finite real coefficient vectors. The binders for n and N also impose the assertion in every finite dimension.",
+      "scope_and_credit": "Briët and Harremoës pose the universal positive assertion in §VI. The pinned TrureTuring result has type ¬ claim, where claim unfolds to this same universal inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7377d2efc37a8dda8d9d14b9a4c6322d34d97cf2a2ddbd0426584a55809bcc04",
+  "repository": "lean4human/L4H-20261209-152354-6F82-BrietHarremoesTraceExpExponentialConvexity",
+  "reviewer_operation": "site-review-M1FFn9MQHZgeGpgNY7uNC2Vq5uEq9GV-35Jk2UmOC-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the positive assertion of the conjecture from §VI, p. 12. Section II.B.1, p. 4, supplies the state space, and Definitions 3 and 4 with equation (15), p. 6, supply every quantifier, the midpoint and the nonnegative sign. The three clauses cover the state predicate, the kernel and the full universal inequality. Section IV.B, Lemma 4, uses trace-exponential positivity for qubits in its argument. The upstream family theorem also refutes that kernel assertion for nonzero t, and the pinned result refutes the §VI conjecture at t = 1. The separate metric question and the proposed negative-type and embedding consequence concern quantum Jensen divergences and have their own source locations.",
+  "source_digest": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6",
+  "target_id": "proposition"
+}
