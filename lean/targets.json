@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152354-6F82-BrietHarremoesTraceExpExponentialConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the trace exponential $A\\mapsto\\operatorname{Tr}(\\exp A)$ exponentially convex on density matrices in every finite dimension? Equivalently, for every finite family $\\rho_1,\\ldots,\\rho_N$ of density matrices on the same finite-dimensional complex Hilbert space and all real coefficients $c_1,\\ldots,c_N$, does the following inequality hold?\n\n$$\\sum_{i,j=1}^{N}c_i c_j\\,\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)\\ge 0.$$",
+          "title": "Briët–Harremoës conjecture on exponential convexity of the trace exponential",
+          "value": "The conjecture tests the kernel positivity that the authors proposed as a route to negative definiteness of quantum Jensen divergences of order $0<\\alpha\\le 2$ and hence to Hilbert-space embeddings."
+        },
+        "zh": {
+          "statement": "在每个有限维复 Hilbert 空间的密度矩阵上，迹指数函数 $A\\mapsto\\operatorname{Tr}(\\exp A)$ 是否指数凸？等价地，对同一有限维复 Hilbert 空间上的任意有限族密度矩阵 $\\rho_1,\\ldots,\\rho_N$ 以及任意实系数 $c_1,\\ldots,c_N$，下列不等式是否成立？\n\n$$\\sum_{i,j=1}^{N}c_i c_j\\,\\operatorname{Tr}\\!\\left(\\exp\\!\\left(\\frac{\\rho_i+\\rho_j}{2}\\right)\\right)\\ge 0.$$",
+          "title": "Briët–Harremoës 关于迹指数函数指数凸性的猜想",
+          "value": "该猜想考察一个中点核的正定性。作者希望由此推出阶数 $0<\\alpha\\le 2$ 的量子 Jensen 散度的负定性，进而得到 Hilbert 空间等距嵌入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jop Briët",
+          "Peter Harremoës"
+        ],
+        "locator": "§VI, “Conclusions and Open Problems,” p. 12, second paragraph, the conjecture beginning “we conjecture the function”.",
+        "path": "README.md",
+        "prior_credit": "Jop Briët and Peter Harremoës state the conjecture in §VI. The TrureTuring team formalized a counterexample using four qubit density matrices, yielding a strictly negative quadratic form for the midpoint kernel.",
+        "revision": "601d49b4b0b966f60e0a3f577e76f6da7631b233",
+        "sha256": "2a52d07073b5415fb4fff084231157250ffeb1175f5eb19705c86cb6e32766e6"
+      },
+      "state": "preparing",
+      "target_digest": "8f6a9b516f8e62dfd1eba51558d5ca8db83526f56da4dec6ce269b653c64184e"
+    }
+  }
 }
